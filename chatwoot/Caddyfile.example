@@ -1,0 +1,44 @@
+# =============================================================================
+# Chatwoot — Configuração Caddy (Reverse Proxy com HTTPS automático)
+# =============================================================================
+#
+# Uso:
+#   1. Instale o Caddy: https://caddyserver.com/docs/install
+#      sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+#      curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+#      curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+#      sudo apt update && sudo apt install caddy
+#
+#   2. Copie este arquivo para /etc/caddy/Caddyfile:
+#      sudo cp Caddyfile.example /etc/caddy/Caddyfile
+#
+#   3. Substitua "chat.seudominio.com" pelo seu domínio real
+#
+#   4. Certifique-se que o DNS aponta para o IP do servidor
+#
+#   5. Reinicie o Caddy:
+#      sudo systemctl restart caddy
+#
+# O Caddy obtém e renova certificados SSL automaticamente via Let's Encrypt.
+# =============================================================================
+
+chat.seudominio.com {
+	# Proxy reverso para o Chatwoot
+	reverse_proxy localhost:3000 {
+		# Cabeçalhos para o proxy
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	# Compressão para melhor performance
+	encode gzip zstd
+
+	# Logs de acesso
+	log {
+		output file /var/log/caddy/chatwoot-access.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}

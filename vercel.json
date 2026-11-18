@@ -1,0 +1,14 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/publish",
+      "schedule": "* * * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/posts/:id/status",
+      "destination": "/api/posts/[id]/status"
+    }
+  ]
+}

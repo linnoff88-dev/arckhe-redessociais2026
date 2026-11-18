@@ -1,0 +1,128 @@
+# =============================================================================
+# Chatwoot — Docker Compose
+# Inbox unificado para DMs e comentários (Instagram, TikTok, WhatsApp)
+# =============================================================================
+#
+# Uso:
+#   docker compose up -d
+#   docker compose exec chatwoot-web bundle exec rails db:chatwoot_prepare
+#
+# Ou use o script: ./setup.sh
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # Chatwoot Web — Servidor Rails (interface + API)
+  # ---------------------------------------------------------------------------
+  chatwoot-web:
+    image: chatwoot/chatwoot:latest
+    container_name: chatwoot-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - RAILS_ENV=production
+    command: bundle exec rails s -p 3000 -b 0.0.0.0
+    volumes:
+      - chatwoot-storage:/app/storage
+    depends_on:
+      chatwoot-postgres:
+        condition: service_healthy
+      chatwoot-redis:
+        condition: service_healthy
+    networks:
+      - chatwoot-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ---------------------------------------------------------------------------
+  # Chatwoot Worker — Sidekiq (processamento de filas em background)
+  # ---------------------------------------------------------------------------
+  chatwoot-worker:
+    image: chatwoot/chatwoot:latest
+    container_name: chatwoot-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - RAILS_ENV=production
+    command: bundle exec sidekiq -C config/sidekiq.yml
+    volumes:
+      - chatwoot-storage:/app/storage
+    depends_on:
+      chatwoot-postgres:
+        condition: service_healthy
+      chatwoot-redis:
+        condition: service_healthy
+    networks:
+      - chatwoot-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL — Banco de dados principal
+  # ---------------------------------------------------------------------------
+  chatwoot-postgres:
+    image: postgres:17-alpine
+    container_name: chatwoot-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chatwoot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chatwoot}
+      POSTGRES_DB: chatwoot
+    volumes:
+      - chatwoot-pg-data:/var/lib/postgresql/data
+    networks:
+      - chatwoot-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chatwoot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---------------------------------------------------------------------------
+  # Redis — Cache e filas do Sidekiq
+  # ---------------------------------------------------------------------------
+  chatwoot-redis:
+    image: redis:7.2-alpine
+    container_name: chatwoot-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - chatwoot-redis-data:/data
+    networks:
+      - chatwoot-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+# =============================================================================
+# Volumes nomeados para persistência de dados
+# =============================================================================
+volumes:
+  chatwoot-storage:
+    name: chatwoot-storage
+  chatwoot-pg-data:
+    name: chatwoot-pg-data
+  chatwoot-redis-data:
+    name: chatwoot-redis-data
+
+# =============================================================================
+# Rede isolada para os serviços do Chatwoot
+# =============================================================================
+networks:
+  chatwoot-net:
+    name: chatwoot-net
+    driver: bridge
