@@ -1,10 +1,10 @@
-# Plano: Sistema de Publicação Automática em Redes Sociais
+# Plano: Sistema de Publicaçêo Automática em Redes Sociais
 
 Data: 2026-03-11
 
 ---
 
-## Visão Geral
+## Visêo Geral
 
 Sistema que busca publicações agendadas no **Supabase**, faz upload de mídia e publica automaticamente nas redes sociais (Instagram e TikTok inicialmente) usando as **APIs oficiais diretamente** (sem Postiz).
 
@@ -62,7 +62,7 @@ CREATE TABLE platforms (
   credentials JSONB NOT NULL DEFAULT '{}', -- tokens OAuth, client_id, etc (criptografado)
   account_info JSONB DEFAULT '{}',       -- username, account_id, page_id, etc
   is_active BOOLEAN DEFAULT true,
-  token_expires_at TIMESTAMPTZ,          -- controle de expiração do token
+  token_expires_at TIMESTAMPTZ,          -- controle de expiraçêo do token
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ DEFAULT now()
 );
@@ -90,7 +90,7 @@ CREATE INDEX idx_posts_pending ON posts (scheduled_at)
 ```
 
 ### Tabela: `post_platforms`
-Relaciona posts com as plataformas onde serão publicados (N:N).
+Relaciona posts com as plataformas onde serêo publicados (N:N).
 
 ```sql
 CREATE TABLE post_platforms (
@@ -98,7 +98,7 @@ CREATE TABLE post_platforms (
   post_id UUID NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
   platform_id UUID NOT NULL REFERENCES platforms(id),
   status TEXT NOT NULL DEFAULT 'pending', -- status individual por plataforma
-  external_id TEXT,                       -- ID do post na plataforma após publicação
+  external_id TEXT,                       -- ID do post na plataforma após publicaçêo
   external_url TEXT,                      -- URL do post na plataforma
   error_message TEXT,                     -- mensagem de erro se falhar
   published_at TIMESTAMPTZ,
@@ -123,7 +123,7 @@ CREATE TABLE media (
 ```
 
 ### Tabela: `publish_logs`
-Log de cada tentativa de publicação.
+Log de cada tentativa de publicaçêo.
 
 ```sql
 CREATE TABLE publish_logs (
@@ -160,8 +160,8 @@ redessociais/
 │   │   └── index.ts                   # Registry: name → Publisher
 │   ├── services/
 │   │   ├── scheduler.ts               # Busca posts pendentes no Supabase
-│   │   ├── media-service.ts           # Upload/gestão de mídia
-│   │   └── publisher-service.ts       # Orquestra a publicação
+│   │   ├── media-service.ts           # Upload/gestêo de mídia
+│   │   └── publisher-service.ts       # Orquestra a publicaçêo
 │   ├── api/                           # (se Vercel) API Routes
 │   │   ├── cron/
 │   │   │   └── publish.ts            # GET /api/cron/publish (Vercel Cron)
@@ -220,13 +220,13 @@ interface PublishResult {
 
 ---
 
-## Fluxo de Publicação
+## Fluxo de Publicaçêo
 
 ```
 1. Cron dispara a cada 1 minuto
 2. Scheduler busca: SELECT * FROM posts WHERE status = 'pending' AND scheduled_at <= NOW()
 3. Para cada post:
-   a. Marca status = 'processing' (evitar duplicação)
+   a. Marca status = 'processing' (evitar duplicaçêo)
    b. Busca plataformas: SELECT * FROM post_platforms WHERE post_id = :id AND status = 'pending'
    c. Busca mídias: SELECT * FROM media WHERE post_id = :id ORDER BY sort_order
    d. Para cada plataforma:
@@ -242,17 +242,17 @@ interface PublishResult {
 
 ## Deploy: Vercel vs VPS
 
-### Opção A: Vercel (serverless)
+### Opçêo A: Vercel (serverless)
 
 **Prós:**
 - Deploy automático via Git
 - Escalável, sem gerenciar servidor
-- Vercel Cron Jobs para agendar execução
+- Vercel Cron Jobs para agendar execuçêo
 - Gratuito para projetos pequenos
 
 **Contras:**
-- Timeout de 10s (Hobby) ou 60s (Pro) por execução
-- Não serve para uploads de vídeos grandes
+- Timeout de 10s (Hobby) ou 60s (Pro) por execuçêo
+- Nêo serve para uploads de vídeos grandes
 - Cron mínimo: 1 vez por minuto (plano Pro), 1 vez por dia (Hobby)
 
 **Config (`vercel.json`):**
@@ -269,7 +269,7 @@ interface PublishResult {
 
 **Veredicto:** Funciona bem para publicar **imagens** com texto. Limitado para vídeos grandes.
 
-### Opção B: VPS (PM2 ou systemd)
+### Opçêo B: VPS (PM2 ou systemd)
 
 **Prós:**
 - Sem timeout — pode processar vídeos grandes
@@ -281,11 +281,11 @@ interface PublishResult {
 - Precisa gerenciar servidor (updates, segurança, uptime)
 - Custo fixo mensal (a partir de ~$5/mês)
 
-**Veredicto:** Melhor opção se vai publicar vídeos ou quer controle total.
+**Veredicto:** Melhor opçêo se vai publicar vídeos ou quer controle total.
 
-### Recomendação
+### Recomendaçêo
 
-| Cenário | Opção |
+| Cenário | Opçêo |
 |---|---|
 | Só imagens, poucos posts/dia | **Vercel** (grátis/barato) |
 | Imagens + vídeos, volume maior | **VPS** (controle total) |
@@ -316,9 +316,9 @@ ENCRYPTION_KEY=                     # Para criptografar credentials em platforms
 
 ---
 
-## Fases de Implementação
+## Fases de Implementaçêo
 
-### Fase 1 — Fundação (MVP)
+### Fase 1 — Fundaçêo (MVP)
 - [ ] Setup TypeScript + Supabase client
 - [ ] Criar tabelas no Supabase (migration SQL)
 - [ ] Implementar Instagram Publisher (imagem)
@@ -331,11 +331,11 @@ ENCRYPTION_KEY=                     # Para criptografar credentials em platforms
 ### Fase 2 — TikTok + Robustez
 - [ ] Implementar TikTok Publisher (imagem)
 - [ ] Retry com backoff exponencial
-- [ ] Renovação automática de tokens OAuth
+- [ ] Renovaçêo automática de tokens OAuth
 - [ ] Publish logs detalhados
 - [ ] API para consultar status (GET /api/posts/:id/status)
 
-### Fase 3 — Expansão
+### Fase 3 — Expansêo
 - [ ] Publisher Facebook
 - [ ] Publisher YouTube (vídeos)
 - [ ] Publisher X/Twitter
@@ -351,4 +351,4 @@ ENCRYPTION_KEY=                     # Para criptografar credentials em platforms
 - `SUPABASE_SERVICE_KEY` nunca exposto no client-side
 - Row Level Security (RLS) ativado no Supabase
 - Rate limiting nas API routes
-- Validação de mime_type antes de upload
+- Validaçêo de mime_type antes de upload

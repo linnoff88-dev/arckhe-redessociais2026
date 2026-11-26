@@ -1,7 +1,7 @@
 {
   "name": "redessociais-publisher",
   "version": "1.0.0",
-  "description": "Sistema de publicação automática em redes sociais via APIs oficiais",
+  "description": "Sistema de publicaçêo automática em redes sociais via APIs oficiais",
   "type": "module",
   "main": "dist/workers/publish-worker.js",
   "scripts": {

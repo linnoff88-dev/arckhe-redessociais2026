@@ -50,7 +50,7 @@ log_info "Verificando container do PostgreSQL..."
 CONTAINER_STATUS=$(docker inspect --format='{{.State.Status}}' "$CONTAINER_NAME" 2>/dev/null || echo "not_found")
 
 if [ "$CONTAINER_STATUS" != "running" ]; then
-    log_error "Container '$CONTAINER_NAME' não está rodando (status: $CONTAINER_STATUS)"
+    log_error "Container '$CONTAINER_NAME' nêo está rodando (status: $CONTAINER_STATUS)"
     log_error "Inicie os serviços com: docker compose up -d"
     exit 1
 fi
@@ -58,7 +58,7 @@ fi
 log_info "Container '$CONTAINER_NAME' está rodando"
 
 # -----------------------------------------------------------------------------
-# 2. Criar diretório de backups se não existir
+# 2. Criar diretório de backups se nêo existir
 # -----------------------------------------------------------------------------
 mkdir -p "$BACKUP_DIR"
 
@@ -77,7 +77,7 @@ else
     exit 1
 fi
 
-# Verificar se o arquivo não está vazio
+# Verificar se o arquivo nêo está vazio
 if [ ! -s "$BACKUP_FILE" ]; then
     log_error "Arquivo de backup está vazio — algo deu errado."
     rm -f "$BACKUP_FILE"

@@ -4,7 +4,7 @@ Data: 2026-03-11
 
 ---
 
-## Visão Geral
+## Visêo Geral
 
 Sistema separado usando **Chatwoot** self-hosted para gerenciar comentários e mensagens diretas de Instagram e TikTok num inbox unificado.
 
@@ -46,7 +46,7 @@ Sistema separado usando **Chatwoot** self-hosted para gerenciar comentários e m
 ## Funcionalidades Cobertas
 
 ### Instagram (via Graph API + Messenger Platform)
-| Funcionalidade | Suportado | Observação |
+| Funcionalidade | Suportado | Observaçêo |
 |---|---|---|
 | Receber DMs | Sim | Via webhooks em tempo real |
 | Responder DMs | Sim | Janela de 24h |
@@ -55,13 +55,13 @@ Sistema separado usando **Chatwoot** self-hosted para gerenciar comentários e m
 | Mídia nas DMs | Sim | Imagens, vídeos, áudio |
 
 ### TikTok (via Business Messaging API)
-| Funcionalidade | Suportado | Observação |
+| Funcionalidade | Suportado | Observaçêo |
 |---|---|---|
 | Receber DMs | Sim | Desde dez/2025 |
 | Responder DMs | Sim | Janela de 48h |
 | Texto + Imagens | Sim | Posts compartilhados também |
 | Templates interativos | Sim | Botões, quick replies |
-| Comentários | Não | API do TikTok não permite |
+| Comentários | Nêo | API do TikTok nêo permite |
 | Disponibilidade regional | Parcial | Bloqueado na EU/EUA/UK, funciona no Brasil |
 
 ---
@@ -74,7 +74,7 @@ Sistema separado usando **Chatwoot** self-hosted para gerenciar comentários e m
 3. App no Meta for Developers com:
    - Produto: **Instagram Messaging** (Messenger Platform)
    - Permissões: `instagram_business_manage_messages`, `instagram_basic`, `pages_manage_metadata`
-4. **App Review da Meta** aprovado (obrigatório para produção)
+4. **App Review da Meta** aprovado (obrigatório para produçêo)
    - Precisa demonstrar: fluxo de escalada para humanos, política de privacidade, webhooks configurados
    - Tempo estimado: 1-4 semanas
 
@@ -83,9 +83,9 @@ Sistema separado usando **Chatwoot** self-hosted para gerenciar comentários e m
 2. App no TikTok Developer Portal com:
    - Produto: **Business Messaging API**
    - Acesso ao portal business-api.tiktok.com
-3. Aprovação manual do TikTok
+3. Aprovaçêo manual do TikTok
 4. Domínio público com HTTPS para webhooks
-5. **Verificar disponibilidade regional** (não funciona na EU/EUA/UK)
+5. **Verificar disponibilidade regional** (nêo funciona na EU/EUA/UK)
 
 ---
 
@@ -188,8 +188,8 @@ SMTP_USERNAME=
 SMTP_PASSWORD=
 
 # Instagram (Meta)
-IG_VERIFY_TOKEN=             # Token de verificação do webhook (você define)
-# As credenciais do app Meta são configuradas no painel do Chatwoot
+IG_VERIFY_TOKEN=             # Token de verificaçêo do webhook (você define)
+# As credenciais do app Meta sêo configuradas no painel do Chatwoot
 
 # Storage
 ACTIVE_STORAGE_SERVICE=local
@@ -197,7 +197,7 @@ ACTIVE_STORAGE_SERVICE=local
 
 ---
 
-## Fases de Implementação
+## Fases de Implementaçêo
 
 ### Fase 1 — Setup Básico
 - [ ] Provisionar VPS (mínimo 2GB RAM, 2 vCPUs)
@@ -223,7 +223,7 @@ ACTIVE_STORAGE_SERVICE=local
 - [ ] Conectar canal TikTok no Chatwoot
 - [ ] Testar: receber DM → responder pelo Chatwoot
 
-### Fase 4 — Otimização
+### Fase 4 — Otimizaçêo
 - [ ] Configurar respostas automáticas (Auto-reply)
 - [ ] Criar macros para respostas frequentes
 - [ ] Configurar horário de atendimento
@@ -248,12 +248,12 @@ ACTIVE_STORAGE_SERVICE=local
 
 ---
 
-## Separação dos Sistemas
+## Separaçêo dos Sistemas
 
 ```
 VPS (ou duas VPS separadas)
 │
-├── Sistema de Publicação (porta 4000)
+├── Sistema de Publicaçêo (porta 4000)
 │   ├── API Node.js (publisher)
 │   └── Supabase (cloud - banco externo)
 │
@@ -264,8 +264,8 @@ VPS (ou duas VPS separadas)
     └── chatwoot-redis
 ```
 
-Os dois sistemas são **completamente independentes**:
-- Publicação: Node.js + Supabase → publica nas redes
+Os dois sistemas sêo **completamente independentes**:
+- Publicaçêo: Node.js + Supabase → publica nas redes
 - Chatwoot: Ruby/Rails → gerencia inbox de DMs/comentários
-- Não compartilham banco, nem código, nem dependências
+- Nêo compartilham banco, nem código, nem dependências
 - Podem rodar na mesma VPS ou em VPS separadas

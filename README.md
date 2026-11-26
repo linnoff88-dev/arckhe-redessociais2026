@@ -1,44 +1,44 @@
-﻿# Redes Sociais 2026
+ï»¿# Redes Sociais 2026
 
-Plataforma completa para **publicaÃ§Ã£o automÃ¡tica** e **gestÃ£o de engajamento** em redes sociais.
+Plataforma completa para **publicaêÂ§êÂ£o automêÂ¡tica** e **gestêÂ£o de engajamento** em redes sociais.
 
 Dois sistemas independentes:
 
-| Sistema | FunÃ§Ã£o | Stack |
+| Sistema | FunêÂ§êÂ£o | Stack |
 |---|---|---|
-| **Publisher** | Agendar e publicar conteÃºdo automaticamente | TypeScript + Supabase + APIs diretas |
-| **Chatwoot** | Inbox unificado para DMs e comentÃ¡rios | Chatwoot self-hosted (Docker) |
+| **Publisher** | Agendar e publicar conteêÂºdo automaticamente | TypeScript + Supabase + APIs diretas |
+| **Chatwoot** | Inbox unificado para DMs e comentêÂ¡rios | Chatwoot self-hosted (Docker) |
 
 ---
 
 ## Arquitetura
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                        SUPABASE (cloud)                          â”‚
-â”‚  posts â”‚ platforms â”‚ post_platforms â”‚ media â”‚ publish_logs        â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                             â”‚
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
+ê¢ââ                        SUPABASE (cloud)                          ê¢ââ
+ê¢ââ  posts ê¢ââ platforms ê¢ââ post_platforms ê¢ââ media ê¢ââ publish_logs        ê¢ââ
+ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
+                             ê¢ââ
                     Cron (1 min)
-                             â”‚
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                 PUBLISHER SERVICE (TypeScript)                    â”‚
-â”‚                                                                  â”‚
-â”‚   Scheduler â”€â”€â–º Media Upload â”€â”€â–º Publishers                      â”‚
-â”‚                                    â”œâ”€â”€ Instagram (Graph API v21) â”‚
-â”‚                                    â”œâ”€â”€ TikTok (Content API v2)   â”‚
-â”‚                                    â”œâ”€â”€ Facebook (futuro)         â”‚
-â”‚                                    â”œâ”€â”€ YouTube (futuro)          â”‚
-â”‚                                    â””â”€â”€ X/Twitter (futuro)        â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                             ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¼ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
+ê¢ââ                 PUBLISHER SERVICE (TypeScript)                    ê¢ââ
+ê¢ââ                                                                  ê¢ââ
+ê¢ââ   Scheduler ê¢ââ¬ê¢ââ¬ê¢âÂº Media Upload ê¢ââ¬ê¢ââ¬ê¢âÂº Publishers                      ê¢ââ
+ê¢ââ                                    ê¢âÅê¢ââ¬ê¢ââ¬ Instagram (Graph API v21) ê¢ââ
+ê¢ââ                                    ê¢âÅê¢ââ¬ê¢ââ¬ TikTok (Content API v2)   ê¢ââ
+ê¢ââ                                    ê¢âÅê¢ââ¬ê¢ââ¬ Facebook (futuro)         ê¢ââ
+ê¢ââ                                    ê¢âÅê¢ââ¬ê¢ââ¬ YouTube (futuro)          ê¢ââ
+ê¢ââ                                    ê¢ââê¢ââ¬ê¢ââ¬ X/Twitter (futuro)        ê¢ââ
+ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
 
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                    CHATWOOT (self-hosted)                         â”‚
-â”‚                                                                  â”‚
-â”‚   Inbox Unificado â—„â”€â”€ Instagram DMs                              â”‚
-â”‚                   â—„â”€â”€ TikTok DMs                                 â”‚
-â”‚                   â—„â”€â”€ WhatsApp, Telegram, Email...               â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
+ê¢ââ                    CHATWOOT (self-hosted)                         ê¢ââ
+ê¢ââ                                                                  ê¢ââ
+ê¢ââ   Inbox Unificado ê¢ââê¢ââ¬ê¢ââ¬ Instagram DMs                              ê¢ââ
+ê¢ââ                   ê¢ââê¢ââ¬ê¢ââ¬ TikTok DMs                                 ê¢ââ
+ê¢ââ                   ê¢ââê¢ââ¬ê¢ââ¬ WhatsApp, Telegram, Email...               ê¢ââ
+ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
 ```
 
 ---
@@ -47,92 +47,92 @@ Dois sistemas independentes:
 
 ```
 redessociais/
-â”‚
-â”œâ”€â”€ package.json                        # DependÃªncias TypeScript do Publisher
-â”œâ”€â”€ tsconfig.json                       # ConfiguraÃ§Ã£o TypeScript
-â”œâ”€â”€ vercel.json                         # Cron job para Vercel
-â”œâ”€â”€ .env.example                        # Template de variÃ¡veis de ambiente
-â”‚
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ config/
-â”‚   â”‚   â””â”€â”€ env.ts                      # VariÃ¡veis de ambiente tipadas e validadas
-â”‚   â”‚
-â”‚   â”œâ”€â”€ types/
-â”‚   â”‚   â””â”€â”€ index.ts                    # Tipos: Post, Platform, Media, PublishResult
-â”‚   â”‚
-â”‚   â”œâ”€â”€ db/
-â”‚   â”‚   â”œâ”€â”€ supabase.ts                 # Cliente Supabase (singleton)
-â”‚   â”‚   â””â”€â”€ migrations/
-â”‚   â”‚       â””â”€â”€ 001_create_tables.sql   # 5 tabelas + Ã­ndices + RLS + triggers
-â”‚   â”‚
-â”‚   â”œâ”€â”€ publishers/
-â”‚   â”‚   â”œâ”€â”€ base.ts                     # Interface IPublisher + classe abstrata
-â”‚   â”‚   â”œâ”€â”€ instagram.ts               # Instagram Graph API v21.0
-â”‚   â”‚   â”œâ”€â”€ tiktok.ts                  # TikTok Content Posting API v2
-â”‚   â”‚   â””â”€â”€ index.ts                   # Registry: platform name â†’ publisher
-â”‚   â”‚
-â”‚   â”œâ”€â”€ services/
-â”‚   â”‚   â”œâ”€â”€ scheduler.ts               # Busca posts pendentes, atualiza status
-â”‚   â”‚   â”œâ”€â”€ media-service.ts           # Upload Supabase Storage, validaÃ§Ã£o
-â”‚   â”‚   â””â”€â”€ publisher-service.ts       # Orquestrador de publicaÃ§Ã£o
-â”‚   â”‚
-â”‚   â”œâ”€â”€ api/
-â”‚   â”‚   â”œâ”€â”€ cron/
-â”‚   â”‚   â”‚   â””â”€â”€ publish.ts             # GET /api/cron/publish (Vercel Cron)
-â”‚   â”‚   â”œâ”€â”€ posts/
-â”‚   â”‚   â”‚   â”œâ”€â”€ create.ts              # POST /api/posts (criar post agendado)
-â”‚   â”‚   â”‚   â””â”€â”€ [id]/
-â”‚   â”‚   â”‚       â””â”€â”€ status.ts          # GET /api/posts/:id/status
-â”‚   â”‚   â””â”€â”€ platforms/
-â”‚   â”‚       â””â”€â”€ list.ts                # GET /api/platforms
-â”‚   â”‚
-â”‚   â”œâ”€â”€ workers/
-â”‚   â”‚   â””â”€â”€ publish-worker.ts          # Worker standalone (VPS com PM2)
-â”‚   â”‚
-â”‚   â”œâ”€â”€ utils/
-â”‚   â”‚   â”œâ”€â”€ logger.ts                  # Logger com nÃ­veis e timestamps
-â”‚   â”‚   â”œâ”€â”€ retry.ts                   # Retry com backoff exponencial
-â”‚   â”‚   â””â”€â”€ crypto.ts                  # AES-256-GCM para criptografar tokens
-â”‚   â”‚
-â”‚   â”œâ”€â”€ postiz.js                      # (legado) wrapper Postiz
-â”‚   â”œâ”€â”€ package.json                   # (legado) dependÃªncias Postiz
-â”‚   â””â”€â”€ examples/                      # (legado) exemplos Postiz
-â”‚       â”œâ”€â”€ post-text.js
-â”‚       â”œâ”€â”€ post-image.js
-â”‚       â””â”€â”€ post-video.js
-â”‚
-â”œâ”€â”€ chatwoot/
-â”‚   â”œâ”€â”€ docker-compose.yml             # 4 serviÃ§os: web, worker, postgres, redis
-â”‚   â”œâ”€â”€ .env.example                   # VariÃ¡veis do Chatwoot
-â”‚   â”œâ”€â”€ setup.sh                       # Script de instalaÃ§Ã£o automatizado
-â”‚   â”œâ”€â”€ backup.sh                      # Backup do banco com rotaÃ§Ã£o 30 dias
-â”‚   â”œâ”€â”€ Caddyfile.example              # Reverse proxy HTTPS (Caddy)
-â”‚   â”œâ”€â”€ nginx.example.conf             # Reverse proxy HTTPS (Nginx)
-â”‚   â”œâ”€â”€ README.md                      # DocumentaÃ§Ã£o do Chatwoot
-â”‚   â””â”€â”€ backups/                       # DiretÃ³rio de backups
-â”‚
-â”œâ”€â”€ doc/
-â”‚   â”œâ”€â”€ plano-sistema-publicacao.md    # Plano detalhado do Publisher
-â”‚   â”œâ”€â”€ plano-chatwoot.md              # Plano detalhado do Chatwoot
-â”‚   â”œâ”€â”€ relatorio-comparacao-projetos.md # ComparaÃ§Ã£o v1 (Postiz) vs v2 (APIs diretas)
-â”‚   â”œâ”€â”€ relatorio-alternativas-postiz.md # Pesquisa de alternativas
-â”‚   â”œâ”€â”€ relatorio-comentarios-dms.md   # Pesquisa APIs de comentÃ¡rios e DMs
-â”‚   â””â”€â”€ relatorio-redes-sociais-apis.md # Pesquisa original das APIs
-â”‚
-â””â”€â”€ docker-compose.yml                 # (legado) Postiz
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ package.json                        # DependêÂªncias TypeScript do Publisher
+ê¢âÅê¢ââ¬ê¢ââ¬ tsconfig.json                       # ConfiguraêÂ§êÂ£o TypeScript
+ê¢âÅê¢ââ¬ê¢ââ¬ vercel.json                         # Cron job para Vercel
+ê¢âÅê¢ââ¬ê¢ââ¬ .env.example                        # Template de variêÂ¡veis de ambiente
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ src/
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ config/
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ env.ts                      # VariêÂ¡veis de ambiente tipadas e validadas
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ types/
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ index.ts                    # Tipos: Post, Platform, Media, PublishResult
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ db/
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ supabase.ts                 # Cliente Supabase (singleton)
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ migrations/
+ê¢ââ   ê¢ââ       ê¢ââê¢ââ¬ê¢ââ¬ 001_create_tables.sql   # 5 tabelas + êÂ­ndices + RLS + triggers
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ publishers/
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ base.ts                     # Interface IPublisher + classe abstrata
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ instagram.ts               # Instagram Graph API v21.0
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ tiktok.ts                  # TikTok Content Posting API v2
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ index.ts                   # Registry: platform name ê¢â â publisher
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ services/
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ scheduler.ts               # Busca posts pendentes, atualiza status
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ media-service.ts           # Upload Supabase Storage, validaêÂ§êÂ£o
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ publisher-service.ts       # Orquestrador de publicaêÂ§êÂ£o
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ api/
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ cron/
+ê¢ââ   ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ publish.ts             # GET /api/cron/publish (Vercel Cron)
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ posts/
+ê¢ââ   ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ create.ts              # POST /api/posts (criar post agendado)
+ê¢ââ   ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ [id]/
+ê¢ââ   ê¢ââ   ê¢ââ       ê¢ââê¢ââ¬ê¢ââ¬ status.ts          # GET /api/posts/:id/status
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ platforms/
+ê¢ââ   ê¢ââ       ê¢ââê¢ââ¬ê¢ââ¬ list.ts                # GET /api/platforms
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ workers/
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ publish-worker.ts          # Worker standalone (VPS com PM2)
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ utils/
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ logger.ts                  # Logger com nêÂ­veis e timestamps
+ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ retry.ts                   # Retry com backoff exponencial
+ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ crypto.ts                  # AES-256-GCM para criptografar tokens
+ê¢ââ   ê¢ââ
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ postiz.js                      # (legado) wrapper Postiz
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ package.json                   # (legado) dependêÂªncias Postiz
+ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ examples/                      # (legado) exemplos Postiz
+ê¢ââ       ê¢âÅê¢ââ¬ê¢ââ¬ post-text.js
+ê¢ââ       ê¢âÅê¢ââ¬ê¢ââ¬ post-image.js
+ê¢ââ       ê¢ââê¢ââ¬ê¢ââ¬ post-video.js
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ chatwoot/
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ docker-compose.yml             # 4 serviêÂ§os: web, worker, postgres, redis
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ .env.example                   # VariêÂ¡veis do Chatwoot
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ setup.sh                       # Script de instalaêÂ§êÂ£o automatizado
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ backup.sh                      # Backup do banco com rotaêÂ§êÂ£o 30 dias
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ Caddyfile.example              # Reverse proxy HTTPS (Caddy)
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ nginx.example.conf             # Reverse proxy HTTPS (Nginx)
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ README.md                      # DocumentaêÂ§êÂ£o do Chatwoot
+ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ backups/                       # DiretêÂ³rio de backups
+ê¢ââ
+ê¢âÅê¢ââ¬ê¢ââ¬ doc/
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ plano-sistema-publicacao.md    # Plano detalhado do Publisher
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ plano-chatwoot.md              # Plano detalhado do Chatwoot
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ relatorio-comparacao-projetos.md # ComparaêÂ§êÂ£o v1 (Postiz) vs v2 (APIs diretas)
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ relatorio-alternativas-postiz.md # Pesquisa de alternativas
+ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ relatorio-comentarios-dms.md   # Pesquisa APIs de comentêÂ¡rios e DMs
+ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ relatorio-redes-sociais-apis.md # Pesquisa original das APIs
+ê¢ââ
+ê¢ââê¢ââ¬ê¢ââ¬ docker-compose.yml                 # (legado) Postiz
 ```
 
 ---
 
 ## Sistema 1: Publisher
 
-### InstalaÃ§Ã£o
+### InstalaêÂ§êÂ£o
 
 ```bash
-# 1. Instalar dependÃªncias
+# 1. Instalar dependêÂªncias
 npm install
 
-# 2. Configurar variÃ¡veis de ambiente
+# 2. Configurar variêÂ¡veis de ambiente
 cp .env.example .env
 # Editar .env com suas credenciais
 ```
@@ -140,26 +140,26 @@ cp .env.example .env
 ### Configurar o Supabase
 
 1. Crie um projeto em [supabase.com](https://supabase.com)
-2. VÃ¡ em **SQL Editor** e execute o conteÃºdo de `src/db/migrations/001_create_tables.sql`
+2. VêÂ¡ em **SQL Editor** e execute o conteêÂºdo de `src/db/migrations/001_create_tables.sql`
 3. Copie a **URL** e a **Service Role Key** para o `.env`
-4. Em **Storage**, crie um bucket chamado `media` com acesso pÃºblico
+4. Em **Storage**, crie um bucket chamado `media` com acesso pêÂºblico
 
 ### Configurar as Redes Sociais
 
 #### Instagram
-1. Acesse [developers.facebook.com](https://developers.facebook.com) â†’ **Create App** â†’ tipo **Business**
+1. Acesse [developers.facebook.com](https://developers.facebook.com) ê¢â â **Create App** ê¢â â tipo **Business**
 2. Adicione o produto **Instagram Graph API**
 3. Copie `App ID` e `App Secret` para o `.env`
 4. A conta Instagram deve ser **Business ou Creator** vinculada a uma Facebook Page
 5. Gere um **Long-Lived Access Token** via Graph API Explorer
 
 #### TikTok
-1. Acesse [developers.tiktok.com](https://developers.tiktok.com) â†’ **Create App**
+1. Acesse [developers.tiktok.com](https://developers.tiktok.com) ê¢â â **Create App**
 2. Adicione o produto **Content Posting API**
 3. Copie `Client Key` e `Client Secret` para o `.env`
-4. Sem aprovaÃ§Ã£o do app, os posts ficam **privados**
+4. Sem aprovaêÂ§êÂ£o do app, os posts ficam **privados**
 
-### VariÃ¡veis de Ambiente
+### VariêÂ¡veis de Ambiente
 
 ```env
 # Supabase
@@ -177,29 +177,29 @@ INSTAGRAM_APP_SECRET=
 TIKTOK_CLIENT_KEY=
 TIKTOK_CLIENT_SECRET=
 
-# Vercel Cron (autenticaÃ§Ã£o)
+# Vercel Cron (autenticaêÂ§êÂ£o)
 CRON_SECRET=              # openssl rand -hex 16
 ```
 
 ### Rodar o Publisher
 
-#### OpÃ§Ã£o A: VPS (PM2)
+#### OpêÂ§êÂ£o A: VPS (PM2)
 
 ```bash
 # Rodar o worker (executa a cada 1 minuto)
 npx tsx src/workers/publish-worker.ts
 
-# Com PM2 (produÃ§Ã£o)
+# Com PM2 (produêÂ§êÂ£o)
 pm2 start "npx tsx src/workers/publish-worker.ts" --name publisher
 ```
 
-#### OpÃ§Ã£o B: Vercel
+#### OpêÂ§êÂ£o B: Vercel
 
 ```bash
 # Deploy na Vercel
 vercel deploy
 
-# O cron estÃ¡ configurado em vercel.json para rodar a cada 1 minuto
+# O cron estêÂ¡ configurado em vercel.json para rodar a cada 1 minuto
 ```
 
 ### Usar a API
@@ -210,7 +210,7 @@ vercel deploy
 curl -X POST http://localhost:3000/api/posts \
   -H "Content-Type: application/json" \
   -d '{
-    "caption": "Meu post automÃ¡tico!",
+    "caption": "Meu post automêÂ¡tico!",
     "hashtags": ["tech", "automacao"],
     "scheduled_at": "2026-03-15T10:00:00Z",
     "platform_ids": ["uuid-instagram", "uuid-tiktok"],
@@ -232,98 +232,98 @@ curl http://localhost:3000/api/platforms
 
 ### Banco de Dados
 
-| Tabela | FunÃ§Ã£o |
+| Tabela | FunêÂ§êÂ£o |
 |---|---|
 | `platforms` | Redes sociais com tokens OAuth (criptografados AES-256) |
-| `posts` | PublicaÃ§Ãµes agendadas (status: `pending` â†’ `processing` â†’ `published`/`failed`/`partial`) |
-| `post_platforms` | RelaÃ§Ã£o N:N â€” status individual por plataforma |
-| `media` | Arquivos de mÃ­dia com URLs pÃºblicas do Supabase Storage |
+| `posts` | PublicaêÂ§êÂµes agendadas (status: `pending` ê¢â â `processing` ê¢â â `published`/`failed`/`partial`) |
+| `post_platforms` | RelaêÂ§êÂ£o N:N ê¢â¬â status individual por plataforma |
+| `media` | Arquivos de mêÂ­dia com URLs pêÂºblicas do Supabase Storage |
 | `publish_logs` | Log de cada tentativa com request/response completos |
 
-### Fluxo de PublicaÃ§Ã£o
+### Fluxo de PublicaêÂ§êÂ£o
 
 ```
 Cron (1 min)
-  â”‚
-  â–¼
+  ê¢ââ
+  ê¢âÂ¼
 Scheduler: SELECT * FROM posts WHERE status='pending' AND scheduled_at <= NOW()
-  â”‚
-  â–¼ Para cada post:
-  â”œâ”€â”€ Marca status = 'processing'
-  â”œâ”€â”€ Busca plataformas (post_platforms)
-  â”œâ”€â”€ Busca mÃ­dias (media)
-  â”‚
-  â–¼ Para cada plataforma:
-  â”œâ”€â”€ Verifica token vÃ¡lido (renova se expirado)
-  â”œâ”€â”€ Chama publisher especÃ­fico (Instagram/TikTok)
-  â”œâ”€â”€ Atualiza post_platforms.status
-  â”œâ”€â”€ Registra em publish_logs
-  â”‚
-  â–¼ Determina status final:
-  â”œâ”€â”€ Todas OK â†’ 'published'
-  â”œâ”€â”€ Algumas OK â†’ 'partial'
-  â””â”€â”€ Todas falharam â†’ 'failed'
+  ê¢ââ
+  ê¢âÂ¼ Para cada post:
+  ê¢âÅê¢ââ¬ê¢ââ¬ Marca status = 'processing'
+  ê¢âÅê¢ââ¬ê¢ââ¬ Busca plataformas (post_platforms)
+  ê¢âÅê¢ââ¬ê¢ââ¬ Busca mêÂ­dias (media)
+  ê¢ââ
+  ê¢âÂ¼ Para cada plataforma:
+  ê¢âÅê¢ââ¬ê¢ââ¬ Verifica token vêÂ¡lido (renova se expirado)
+  ê¢âÅê¢ââ¬ê¢ââ¬ Chama publisher especêÂ­fico (Instagram/TikTok)
+  ê¢âÅê¢ââ¬ê¢ââ¬ Atualiza post_platforms.status
+  ê¢âÅê¢ââ¬ê¢ââ¬ Registra em publish_logs
+  ê¢ââ
+  ê¢âÂ¼ Determina status final:
+  ê¢âÅê¢ââ¬ê¢ââ¬ Todas OK ê¢â â 'published'
+  ê¢âÅê¢ââ¬ê¢ââ¬ Algumas OK ê¢â â 'partial'
+  ê¢ââê¢ââ¬ê¢ââ¬ Todas falharam ê¢â â 'failed'
 ```
 
 ### Publishers Implementados
 
 #### Instagram (Graph API v21.0)
-1. `POST /{ig-user-id}/media` â€” cria container com `image_url` + `caption`
-2. Polling `GET /{container_id}?fields=status_code` â€” aguarda `FINISHED`
-3. `POST /{ig-user-id}/media_publish` â€” publica o container
-4. Refresh automÃ¡tico de long-lived token (validade 60 dias)
+1. `POST /{ig-user-id}/media` ê¢â¬â cria container com `image_url` + `caption`
+2. Polling `GET /{container_id}?fields=status_code` ê¢â¬â aguarda `FINISHED`
+3. `POST /{ig-user-id}/media_publish` ê¢â¬â publica o container
+4. Refresh automêÂ¡tico de long-lived token (validade 60 dias)
 
 #### TikTok (Content Posting API v2)
-1. `POST /v2/post/publish/content/init/` â€” inicia publicaÃ§Ã£o com URLs das fotos
-2. Polling `GET /v2/post/publish/status/fetch/` â€” aguarda `PUBLISH_COMPLETE`
-3. OAuth2 refresh token automÃ¡tico
+1. `POST /v2/post/publish/content/init/` ê¢â¬â inicia publicaêÂ§êÂ£o com URLs das fotos
+2. Polling `GET /v2/post/publish/status/fetch/` ê¢â¬â aguarda `PUBLISH_COMPLETE`
+3. OAuth2 refresh token automêÂ¡tico
 
 ### Deploy: Vercel vs VPS
 
 | Aspecto | Vercel | VPS |
 |---|---|---|
-| Custo | GrÃ¡tis (Hobby) / $20 (Pro) | $5-12/mÃªs |
+| Custo | GrêÂ¡tis (Hobby) / $20 (Pro) | $5-12/mêÂªs |
 | Timeout | 10s (Hobby) / 60s (Pro) | Sem limite |
 | Cron | 1x/dia (Hobby) / 1x/min (Pro) | 1x/min (crontab) |
-| VÃ­deos grandes | Limitado pelo timeout | Sem problema |
+| VêÂ­deos grandes | Limitado pelo timeout | Sem problema |
 | Setup | `vercel deploy` | PM2 + systemd |
 
 ---
 
 ## Sistema 2: Chatwoot
 
-Inbox unificado para DMs e comentÃ¡rios. **Completamente separado** do Publisher.
+Inbox unificado para DMs e comentêÂ¡rios. **Completamente separado** do Publisher.
 
-### InstalaÃ§Ã£o RÃ¡pida
+### InstalaêÂ§êÂ£o RêÂ¡pida
 
 ```bash
 cd chatwoot
 cp .env.example .env
-# Editar .env com suas configuraÃ§Ãµes
+# Editar .env com suas configuraêÂ§êÂµes
 ./setup.sh
 ```
 
-Acesse: `http://localhost:3000` (ou seu domÃ­nio com HTTPS)
+Acesse: `http://localhost:3000` (ou seu domêÂ­nio com HTTPS)
 
 ### Funcionalidades
 
-| Plataforma | DMs | ComentÃ¡rios |
+| Plataforma | DMs | ComentêÂ¡rios |
 |---|---|---|
-| Instagram | Receber + Responder (janela 24h) | MenÃ§Ãµes e respostas |
-| TikTok | Receber + Responder (janela 48h) | IndisponÃ­vel via API |
+| Instagram | Receber + Responder (janela 24h) | MenêÂ§êÂµes e respostas |
+| TikTok | Receber + Responder (janela 48h) | IndisponêÂ­vel via API |
 | WhatsApp | Sim | N/A |
 | Telegram | Sim | N/A |
 | Email | Sim | N/A |
 
 ### Requisitos
 
-- VPS com mÃ­nimo **2 GB RAM**, **2 vCPUs**, **20 GB SSD**
-- DomÃ­nio com **HTTPS** (obrigatÃ³rio para webhooks das redes sociais)
+- VPS com mêÂ­nimo **2 GB RAM**, **2 vCPUs**, **20 GB SSD**
+- DomêÂ­nio com **HTTPS** (obrigatêÂ³rio para webhooks das redes sociais)
 - App aprovado pela **Meta** (Instagram) e **TikTok** (DMs)
 
-### HTTPS (obrigatÃ³rio)
+### HTTPS (obrigatêÂ³rio)
 
-#### Com Caddy (recomendado â€” HTTPS automÃ¡tico)
+#### Com Caddy (recomendado ê¢â¬â HTTPS automêÂ¡tico)
 
 ```bash
 # Instalar Caddy
@@ -331,7 +331,7 @@ sudo apt install -y caddy
 
 # Copiar config
 sudo cp Caddyfile.example /etc/caddy/Caddyfile
-# Editar com seu domÃ­nio
+# Editar com seu domêÂ­nio
 sudo systemctl restart caddy
 ```
 
@@ -350,60 +350,60 @@ sudo certbot --nginx -d chat.seudominio.com
 # Backup manual
 ./backup.sh
 
-# Backup automÃ¡tico diÃ¡rio (crontab)
+# Backup automêÂ¡tico diêÂ¡rio (crontab)
 crontab -e
 # Adicionar: 0 3 * * * /caminho/para/chatwoot/backup.sh
 ```
 
-> DocumentaÃ§Ã£o completa: [`chatwoot/README.md`](chatwoot/README.md)
+> DocumentaêÂ§êÂ£o completa: [`chatwoot/README.md`](chatwoot/README.md)
 
 ---
 
-## DocumentaÃ§Ã£o
+## DocumentaêÂ§êÂ£o
 
-| Documento | DescriÃ§Ã£o |
+| Documento | DescriêÂ§êÂ£o |
 |---|---|
 | [`doc/plano-sistema-publicacao.md`](doc/plano-sistema-publicacao.md) | Plano do Publisher: banco, publishers, deploy |
-| [`doc/plano-chatwoot.md`](doc/plano-chatwoot.md) | Plano do Chatwoot: Docker, configuraÃ§Ã£o, fases |
-| [`doc/relatorio-comparacao-projetos.md`](doc/relatorio-comparacao-projetos.md) | ComparaÃ§Ã£o v1 (Postiz) vs v2 (APIs diretas) |
+| [`doc/plano-chatwoot.md`](doc/plano-chatwoot.md) | Plano do Chatwoot: Docker, configuraêÂ§êÂ£o, fases |
+| [`doc/relatorio-comparacao-projetos.md`](doc/relatorio-comparacao-projetos.md) | ComparaêÂ§êÂ£o v1 (Postiz) vs v2 (APIs diretas) |
 | [`doc/relatorio-alternativas-postiz.md`](doc/relatorio-alternativas-postiz.md) | Pesquisa de alternativas open source |
-| [`doc/relatorio-comentarios-dms.md`](doc/relatorio-comentarios-dms.md) | Pesquisa APIs de comentÃ¡rios e DMs |
+| [`doc/relatorio-comentarios-dms.md`](doc/relatorio-comentarios-dms.md) | Pesquisa APIs de comentêÂ¡rios e DMs |
 | [`doc/relatorio-redes-sociais-apis.md`](doc/relatorio-redes-sociais-apis.md) | Pesquisa original das APIs |
 | [`chatwoot/README.md`](chatwoot/README.md) | Guia completo do Chatwoot |
 
 ---
 
-## PrÃ©-requisitos
+## PrêÂ©-requisitos
 
-| Ferramenta | VersÃ£o | Uso |
+| Ferramenta | VersêÂ£o | Uso |
 |---|---|---|
 | Node.js | 18+ | Publisher |
 | npm | 9+ | Publisher |
 | Docker | 24+ | Chatwoot |
 | Docker Compose | v2+ | Chatwoot |
-| Conta Supabase | â€” | Banco + Storage do Publisher |
+| Conta Supabase | ê¢â¬â | Banco + Storage do Publisher |
 
 ### Contas de Desenvolvedor
 
-| Plataforma | Portal | NecessÃ¡rio para |
+| Plataforma | Portal | NecessêÂ¡rio para |
 |---|---|---|
-| Meta (Instagram + Facebook) | [developers.facebook.com](https://developers.facebook.com) | PublicaÃ§Ã£o + DMs |
-| TikTok | [developers.tiktok.com](https://developers.tiktok.com) | PublicaÃ§Ã£o + DMs |
-| Google (YouTube) | [console.cloud.google.com](https://console.cloud.google.com) | PublicaÃ§Ã£o de vÃ­deos (futuro) |
-| X (Twitter) | [developer.x.com](https://developer.x.com) | PublicaÃ§Ã£o (futuro) |
+| Meta (Instagram + Facebook) | [developers.facebook.com](https://developers.facebook.com) | PublicaêÂ§êÂ£o + DMs |
+| TikTok | [developers.tiktok.com](https://developers.tiktok.com) | PublicaêÂ§êÂ£o + DMs |
+| Google (YouTube) | [console.cloud.google.com](https://console.cloud.google.com) | PublicaêÂ§êÂ£o de vêÂ­deos (futuro) |
+| X (Twitter) | [developer.x.com](https://developer.x.com) | PublicaêÂ§êÂ£o (futuro) |
 
 ---
 
-## LimitaÃ§Ãµes
+## LimitaêÂ§êÂµes
 
-| Rede | LimitaÃ§Ã£o |
+| Rede | LimitaêÂ§êÂ£o |
 |---|---|
-| **Instagram** | Apenas JPEG; conta Business/Creator obrigatÃ³ria; 25 posts/dia; 200 chamadas/hora |
-| **TikTok** | Sem aprovaÃ§Ã£o: posts privados; 6 req/min; 15 posts/dia; HTTPS obrigatÃ³rio |
-| **Facebook** | Apenas Pages (nÃ£o perfis pessoais) |
-| **YouTube** | ~6 uploads/dia; auditoria Google para posts pÃºblicos |
-| **X (Twitter)** | Plano Free: 500 posts/mÃªs |
+| **Instagram** | Apenas JPEG; conta Business/Creator obrigatêÂ³ria; 25 posts/dia; 200 chamadas/hora |
+| **TikTok** | Sem aprovaêÂ§êÂ£o: posts privados; 6 req/min; 15 posts/dia; HTTPS obrigatêÂ³rio |
+| **Facebook** | Apenas Pages (nêÂ£o perfis pessoais) |
+| **YouTube** | ~6 uploads/dia; auditoria Google para posts pêÂºblicos |
+| **X (Twitter)** | Plano Free: 500 posts/mêÂªs |
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto  - ARCKHÉe

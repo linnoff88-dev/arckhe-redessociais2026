@@ -1,4 +1,4 @@
-# Relatório: Comparação entre redessociais (original) vs redessociais2026 (novo plano)
+# Relatório: Comparaçêo entre redessociais (original) vs redessociais2026 (novo plano)
 
 Data: 2026-03-11
 
@@ -8,11 +8,11 @@ Data: 2026-03-11
 
 | Aspecto | `redessociais` (original) | `redessociais2026` (novo plano) |
 |---|---|---|
-| **Intermediário** | Postiz self-hosted (toda comunicação passa por ele) | APIs diretas (sem intermediário) |
-| **Banco de dados** | PostgreSQL local do Postiz (você não controla) | **Supabase** (PostgreSQL cloud, você controla tudo) |
+| **Intermediário** | Postiz self-hosted (toda comunicaçêo passa por ele) | APIs diretas (sem intermediário) |
+| **Banco de dados** | PostgreSQL local do Postiz (você nêo controla) | **Supabase** (PostgreSQL cloud, você controla tudo) |
 | **Storage de mídia** | Volume Docker local do Postiz | **Supabase Storage** (gera URLs públicas automaticamente) |
 | **Agendamento** | Postiz cuida internamente | **Cron próprio** (1 min) buscando no Supabase |
-| **DMs/Comentários** | Não suportado | **Chatwoot** self-hosted (sistema separado) |
+| **DMs/Comentários** | Nêo suportado | **Chatwoot** self-hosted (sistema separado) |
 | **Linguagem** | JavaScript (sem tipos) | **TypeScript** (tipado) |
 | **Deploy** | Docker local apenas | **Vercel** (serverless) ou **VPS** |
 
@@ -61,7 +61,7 @@ docker-compose.yml (Postiz)           │   ├── youtube.ts
 | | Original | Novo |
 |---|---|---|
 | **Controle** | Postiz gerencia tudo internamente | Você define e controla cada tabela |
-| **Tabelas** | Não acessíveis (banco interno do Postiz) | `posts`, `platforms`, `post_platforms`, `media`, `publish_logs` |
+| **Tabelas** | Nêo acessíveis (banco interno do Postiz) | `posts`, `platforms`, `post_platforms`, `media`, `publish_logs` |
 | **Consultas** | Somente via API do Postiz (30 req/hora) | Direto no Supabase (sem limite artificial) |
 | **Dashboard** | Painel web do Postiz | Supabase Dashboard + API própria |
 
@@ -74,12 +74,12 @@ docker-compose.yml (Postiz)           │   ├── youtube.ts
 | Publicar imagem | Via Postiz API | Direto na API de cada rede |
 | Publicar vídeo | Via Postiz API | Direto na API de cada rede |
 | Agendar post | `schedulePost()` do Postiz | Cron próprio + tabela `posts` no Supabase |
-| Status por plataforma | Não (tudo ou nada) | **Sim** — `post_platforms` rastreia cada rede individualmente |
-| Retry em falha | Não | **Sim** — backoff exponencial |
-| Logs detalhados | Não | **Sim** — `publish_logs` com request/response |
-| Renovação de token | Manual (re-OAuth no painel) | **Automática** com `refreshToken()` |
-| Ler comentários | Não | **Sim** (via Chatwoot) |
-| Responder DMs | Não | **Sim** (via Chatwoot) |
+| Status por plataforma | Nêo (tudo ou nada) | **Sim** — `post_platforms` rastreia cada rede individualmente |
+| Retry em falha | Nêo | **Sim** — backoff exponencial |
+| Logs detalhados | Nêo | **Sim** — `publish_logs` com request/response |
+| Renovaçêo de token | Manual (re-OAuth no painel) | **Automática** com `refreshToken()` |
+| Ler comentários | Nêo | **Sim** (via Chatwoot) |
+| Responder DMs | Nêo | **Sim** (via Chatwoot) |
 | Multi-plataforma por post | Sim | Sim (N:N com `post_platforms`) |
 
 ---
@@ -97,7 +97,7 @@ docker-compose.yml (Postiz)           │   ├── youtube.ts
 - Controle total do banco, logs e fluxo
 - Deploy serverless possível (Vercel)
 - Status individual por plataforma
-- Retry automático e renovação de tokens
+- Retry automático e renovaçêo de tokens
 - Extensível com Chatwoot para DMs/comentários
 - Sem limite de 30 req/hora
 
@@ -107,15 +107,15 @@ docker-compose.yml (Postiz)           │   ├── youtube.ts
 
 | Risco | Original | Novo |
 |---|---|---|
-| Postiz descontinuado | **Alto impacto** — tudo para | Sem risco — não depende dele |
+| Postiz descontinuado | **Alto impacto** — tudo para | Sem risco — nêo depende dele |
 | API da rede muda | Postiz absorve (se atualizar) | **Você precisa atualizar** o publisher |
 | Complexidade inicial | Baixa (Postiz faz tudo) | **Média** — precisa implementar cada publisher |
-| Token expirado | Precisa re-OAuth manual no painel | Renovação automática no código |
+| Token expirado | Precisa re-OAuth manual no painel | Renovaçêo automática no código |
 
 ---
 
-## Conclusão
+## Conclusêo
 
-O projeto original é um **wrapper fino sobre o Postiz** — funciona rápido mas você não controla nada. O novo plano é um **sistema próprio** que elimina essa dependência, dá controle total sobre o banco, logs, retry e deploy, e adiciona o Chatwoot para engajamento.
+O projeto original é um **wrapper fino sobre o Postiz** — funciona rápido mas você nêo controla nada. O novo plano é um **sistema próprio** que elimina essa dependência, dá controle total sobre o banco, logs, retry e deploy, e adiciona o Chatwoot para engajamento.
 
-A troca principal é: **mais trabalho inicial de implementação** em troca de **independência total e funcionalidades superiores**.
+A troca principal é: **mais trabalho inicial de implementaçêo** em troca de **independência total e funcionalidades superiores**.

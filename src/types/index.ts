@@ -1,5 +1,5 @@
 // ============================================================
-// Tipos TypeScript para o sistema de publicação
+// Tipos TypeScript para o sistema de publicaçêo
 // ============================================================
 
 // --- Enums ---

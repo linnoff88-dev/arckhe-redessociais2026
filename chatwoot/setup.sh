@@ -44,7 +44,7 @@ log_info "Verificando pré-requisitos..."
 
 # Verificar Docker
 if ! command -v docker &> /dev/null; then
-    log_error "Docker não está instalado."
+    log_error "Docker nêo está instalado."
     echo "  Instale com: curl -fsSL https://get.docker.com | sh"
     echo "  Depois adicione seu usuário ao grupo docker: sudo usermod -aG docker \$USER"
     exit 1
@@ -59,7 +59,7 @@ elif command -v docker-compose &> /dev/null; then
     COMPOSE_CMD="docker-compose"
     log_success "Docker Compose encontrado: $(docker-compose --version)"
 else
-    log_error "Docker Compose não está instalado."
+    log_error "Docker Compose nêo está instalado."
     echo "  O Docker Compose v2 vem integrado ao Docker Engine."
     echo "  Atualize o Docker ou instale o plugin: sudo apt install docker-compose-plugin"
     exit 1
@@ -67,7 +67,7 @@ fi
 
 # Verificar se o Docker está rodando
 if ! docker info &> /dev/null; then
-    log_error "O daemon do Docker não está rodando."
+    log_error "O daemon do Docker nêo está rodando."
     echo "  Inicie com: sudo systemctl start docker"
     exit 1
 fi
@@ -76,15 +76,15 @@ log_success "Docker daemon está rodando"
 # -----------------------------------------------------------------------------
 # 2. Configurar arquivo .env
 # -----------------------------------------------------------------------------
-log_info "Verificando arquivo de configuração .env..."
+log_info "Verificando arquivo de configuraçêo .env..."
 
 if [ ! -f "$SCRIPT_DIR/.env" ]; then
     if [ -f "$SCRIPT_DIR/.env.example" ]; then
         cp "$SCRIPT_DIR/.env.example" "$SCRIPT_DIR/.env"
         log_warn "Arquivo .env criado a partir do .env.example"
-        log_warn "Edite o arquivo .env com suas configurações antes de continuar em produção."
+        log_warn "Edite o arquivo .env com suas configurações antes de continuar em produçêo."
     else
-        log_error "Arquivo .env.example não encontrado!"
+        log_error "Arquivo .env.example nêo encontrado!"
         exit 1
     fi
 else
@@ -92,7 +92,7 @@ else
 fi
 
 # -----------------------------------------------------------------------------
-# 3. Gerar SECRET_KEY_BASE se não estiver definida
+# 3. Gerar SECRET_KEY_BASE se nêo estiver definida
 # -----------------------------------------------------------------------------
 log_info "Verificando SECRET_KEY_BASE..."
 
@@ -143,7 +143,7 @@ while [ $ELAPSED -lt $MAX_WAIT ]; do
 done
 
 if [ $ELAPSED -ge $MAX_WAIT ]; then
-    log_error "PostgreSQL não ficou saudável após ${MAX_WAIT}s"
+    log_error "PostgreSQL nêo ficou saudável após ${MAX_WAIT}s"
     log_error "Verifique os logs: docker logs chatwoot-postgres"
     exit 1
 fi
@@ -162,7 +162,7 @@ while [ $ELAPSED -lt $MAX_WAIT ]; do
 done
 
 if [ $ELAPSED -ge $MAX_WAIT ]; then
-    log_error "Redis não ficou saudável após ${MAX_WAIT}s"
+    log_error "Redis nêo ficou saudável após ${MAX_WAIT}s"
     log_error "Verifique os logs: docker logs chatwoot-redis"
     exit 1
 fi
@@ -181,7 +181,7 @@ while [ $ELAPSED -lt $MAX_WAIT ]; do
 done
 
 if [ $ELAPSED -ge $MAX_WAIT ]; then
-    log_error "Chatwoot Web não iniciou após ${MAX_WAIT}s"
+    log_error "Chatwoot Web nêo iniciou após ${MAX_WAIT}s"
     log_error "Verifique os logs: docker logs chatwoot-web"
     exit 1
 fi

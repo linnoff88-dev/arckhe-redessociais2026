@@ -1,4 +1,4 @@
-# Relatório: Alternativas ao Postiz para Publicação em Redes Sociais
+# Relatório: Alternativas ao Postiz para Publicaçêo em Redes Sociais
 
 Data: 2026-03-11
 
@@ -14,16 +14,16 @@ Data: 2026-03-11
 - **Self-hosted vs Cloud**: Funcionalmente idênticos. No self-hosted você cria seus próprios apps de desenvolvedor em cada rede
 
 ### 2. Mixpost
-- **Licença**: MIT (versão Lite) / Comercial (Pro e Enterprise)
-- **Instagram**: Funciona na versão gratuita (Lite)
-- **TikTok**: APENAS na versão Pro/Enterprise (paga)
+- **Licença**: MIT (versêo Lite) / Comercial (Pro e Enterprise)
+- **Instagram**: Funciona na versêo gratuita (Lite)
+- **TikTok**: APENAS na versêo Pro/Enterprise (paga)
 - **Stack**: PHP + Laravel + Vue.js
 - **Veredicto**: Serve só para Instagram de graça
 
 ### 3. Bulkit.dev
 - **Licença**: Apache 2.0
-- **Status**: Projeto novo (set/2024), documentação incompleta
-- **Veredicto**: Imaturo, não recomendado para produção
+- **Status**: Projeto novo (set/2024), documentaçêo incompleta
+- **Veredicto**: Imaturo, nêo recomendado para produçêo
 
 ---
 
@@ -55,9 +55,9 @@ Data: 2026-03-11
 
 ### TikTok
 - Sem SDK oficial robusto para Node.js
-- Integração via chamadas REST diretas ao open.tiktokapis.com
+- Integraçêo via chamadas REST diretas ao open.tiktokapis.com
 
 ---
 
-## Decisão
+## Decisêo
 Optamos por usar as **APIs diretas** (sem Postiz) para ter controle total, integrando com Supabase como banco de dados para agendamento.
