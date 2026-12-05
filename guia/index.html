@@ -1,53 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-redessociais2026 — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-redessociais2026/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-redessociais2026</h1><p>Plataforma completa para publicação automática e gestão de engajamento em redes sociais.</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/">Guia</a></div>
-<div class="wrap">
-<p><a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/">![arckhe-redessociais2026 — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-redessociais2026/)</p>
-<h1>Redes Sociais 2026</h1>
-<p>Plataforma completa para <strong>publicação automática</strong> e <strong>gestão de engajamento</strong> em redes sociais.</p>
-<p>Dois sistemas independentes:</p>
-<table>
-<tr><th>Sistema</th><th>Função</th><th>Stack</th></tr>
-<tr><th>**Publisher**</th><th>Agendar e publicar conteúdo automaticamente</th><th>TypeScript + Supabase + APIs diretas</th></tr>
-<tr><th>**Chatwoot**</th><th>Inbox unificado para DMs e comentários</th><th>Chatwoot self-hosted (Docker)</th></tr>
-</table>
-<p>---</p>
-<h2>Arquitetura</h2>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-redessociais2026 — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-redessociais2026/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-redessociais2026</h1><p>Plataforma completa para publicação automática e gestão de engajamento em redes sociais.</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/">Guia</a></div> <div class="wrap"> <p><a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/">![arckhe-redessociais2026 — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-redessociais2026/)</p> <h1>Redes Sociais 2026</h1> <p>Plataforma completa para <strong>publicação automática</strong> e <strong>gestão de engajamento</strong> em redes sociais.</p> <p>Dois sistemas independentes:</p> <table> <tr><th>Sistema</th><th>Função</th><th>Stack</th></tr> <tr><th>**Publisher**</th><th>Agendar e publicar conteúdo automaticamente</th><th>TypeScript + Supabase + APIs diretas</th></tr> <tr><th>**Chatwoot**</th><th>Inbox unificado para DMs e comentários</th><th>Chatwoot self-hosted (Docker)</th></tr> </table> <p>---</p> <h2>Arquitetura</h2> <pre>
 ┌──────────────────────────────────────────────────────────────────┐
 │                        SUPABASE (cloud)                          │
 │  posts │ platforms │ post_platforms │ media │ publish_logs        │
@@ -73,10 +55,7 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 │                   ◄── TikTok DMs                                 │
 │                   ◄── WhatsApp, Telegram, Email...               │
 └──────────────────────────────────────────────────────────────────┘
-</pre>
-<p>---</p>
-<h2>Estrutura do Projeto</h2>
-<pre>
+</pre> <p>---</p> <h2>Estrutura do Projeto</h2> <pre>
 redessociais/
 │
 ├── package.json                        # Dependências TypeScript do Publisher
@@ -151,37 +130,14 @@ redessociais/
 │   └── relatorio-redes-sociais-apis.md # Pesquisa original das APIs
 │
 └── docker-compose.yml                 # (legado) Postiz
-</pre>
-<p>---</p>
-<h2>Sistema 1: Publisher</h2>
-<h3>Instalação</h3>
-<pre>
+</pre> <p>---</p> <h2>Sistema 1: Publisher</h2> <h3>Instalação</h3> <pre>
 # 1. Instalar dependências
 npm install
 
 # 2. Configurar variáveis de ambiente
 cp .env.example .env
 # Editar .env com suas credenciais
-</pre>
-<h3>Configurar o Supabase</h3>
-<p>1. Crie um projeto em <a href="https://supabase.com">supabase.com</a></p>
-<p>2. Vá em <strong>SQL Editor</strong> e execute o conteúdo de <code>src/db/migrations/001_create_tables.sql</code></p>
-<p>3. Copie a <strong>URL</strong> e a <strong>Service Role Key</strong> para o <code>.env</code></p>
-<p>4. Em <strong>Storage</strong>, crie um bucket chamado <code>media</code> com acesso público</p>
-<h3>Configurar as Redes Sociais</h3>
-<h3>Instagram</h3>
-<p>1. Acesse <a href="https://developers.facebook.com">developers.facebook.com</a> → <strong>Create App</strong> → tipo <strong>Business</strong></p>
-<p>2. Adicione o produto <strong>Instagram Graph API</strong></p>
-<p>3. Copie <code>App ID</code> e <code>App Secret</code> para o <code>.env</code></p>
-<p>4. A conta Instagram deve ser <strong>Business ou Creator</strong> vinculada a uma Facebook Page</p>
-<p>5. Gere um <strong>Long-Lived Access Token</strong> via Graph API Explorer</p>
-<h3>TikTok</h3>
-<p>1. Acesse <a href="https://developers.tiktok.com">developers.tiktok.com</a> → <strong>Create App</strong></p>
-<p>2. Adicione o produto <strong>Content Posting API</strong></p>
-<p>3. Copie <code>Client Key</code> e <code>Client Secret</code> para o <code>.env</code></p>
-<p>4. Sem aprovação do app, os posts ficam <strong>privados</strong></p>
-<h3>Variáveis de Ambiente</h3>
-<pre>
+</pre> <h3>Configurar o Supabase</h3> <p>1. Crie um projeto em <a href="https://supabase.com">supabase.com</a></p> <p>2. Vá em <strong>SQL Editor</strong> e execute o conteúdo de <code>src/db/migrations/001_create_tables.sql</code></p> <p>3. Copie a <strong>URL</strong> e a <strong>Service Role Key</strong> para o <code>.env</code></p> <p>4. Em <strong>Storage</strong>, crie um bucket chamado <code>media</code> com acesso público</p> <h3>Configurar as Redes Sociais</h3> <h3>Instagram</h3> <p>1. Acesse <a href="https://developers.facebook.com">developers.facebook.com</a> → <strong>Create App</strong> → tipo <strong>Business</strong></p> <p>2. Adicione o produto <strong>Instagram Graph API</strong></p> <p>3. Copie <code>App ID</code> e <code>App Secret</code> para o <code>.env</code></p> <p>4. A conta Instagram deve ser <strong>Business ou Creator</strong> vinculada a uma Facebook Page</p> <p>5. Gere um <strong>Long-Lived Access Token</strong> via Graph API Explorer</p> <h3>TikTok</h3> <p>1. Acesse <a href="https://developers.tiktok.com">developers.tiktok.com</a> → <strong>Create App</strong></p> <p>2. Adicione o produto <strong>Content Posting API</strong></p> <p>3. Copie <code>Client Key</code> e <code>Client Secret</code> para o <code>.env</code></p> <p>4. Sem aprovação do app, os posts ficam <strong>privados</strong></p> <h3>Variáveis de Ambiente</h3> <pre>
 # Supabase
 SUPABASE_URL=https://xxx.supabase.co
 SUPABASE_SERVICE_KEY=eyJ...
@@ -199,26 +155,18 @@ TIKTOK_CLIENT_SECRET=
 
 # Vercel Cron (autenticação)
 CRON_SECRET=              # openssl rand -hex 16
-</pre>
-<h3>Rodar o Publisher</h3>
-<h3>Opção A: VPS (PM2)</h3>
-<pre>
+</pre> <h3>Rodar o Publisher</h3> <h3>Opção A: VPS (PM2)</h3> <pre>
 # Rodar o worker (executa a cada 1 minuto)
 npx tsx src/workers/publish-worker.ts
 
 # Com PM2 (produção)
 pm2 start &quot;npx tsx src/workers/publish-worker.ts&quot; --name publisher
-</pre>
-<h3>Opção B: Vercel</h3>
-<pre>
+</pre> <h3>Opção B: Vercel</h3> <pre>
 # Deploy na Vercel
 vercel deploy
 
 # O cron está configurado em vercel.json para rodar a cada 1 minuto
-</pre>
-<h3>Usar a API</h3>
-<h3>Criar um post agendado</h3>
-<pre>
+</pre> <h3>Usar a API</h3> <h3>Criar um post agendado</h3> <pre>
 curl -X POST http://localhost:3000/api/posts \
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{
@@ -228,26 +176,11 @@ curl -X POST http://localhost:3000/api/posts \
     &quot;platform_ids&quot;: [&quot;uuid-instagram&quot;, &quot;uuid-tiktok&quot;],
     &quot;media_urls&quot;: [&quot;https://xxx.supabase.co/storage/v1/object/public/media/foto.jpg&quot;]
   }&#x27;
-</pre>
-<h3>Consultar status</h3>
-<pre>
+</pre> <h3>Consultar status</h3> <pre>
 curl http://localhost:3000/api/posts/{post_id}/status
-</pre>
-<h3>Listar plataformas</h3>
-<pre>
+</pre> <h3>Listar plataformas</h3> <pre>
 curl http://localhost:3000/api/platforms
-</pre>
-<h3>Banco de Dados</h3>
-<table>
-<tr><th>Tabela</th><th>Função</th></tr>
-<tr><th>`platforms`</th><th>Redes sociais com tokens OAuth (criptografados AES-256)</th></tr>
-<tr><th>`posts`</th><th>Publicações agendadas (status: `pending` → `processing` → `published`/`failed`/`partial`)</th></tr>
-<tr><th>`post_platforms`</th><th>Relação N:N — status individual por plataforma</th></tr>
-<tr><th>`media`</th><th>Arquivos de mídia com URLs públicas do Supabase Storage</th></tr>
-<tr><th>`publish_logs`</th><th>Log de cada tentativa com request/response completos</th></tr>
-</table>
-<h3>Fluxo de Publicação</h3>
-<pre>
+</pre> <h3>Banco de Dados</h3> <table> <tr><th>Tabela</th><th>Função</th></tr> <tr><th>`platforms`</th><th>Redes sociais com tokens OAuth (criptografados AES-256)</th></tr> <tr><th>`posts`</th><th>Publicações agendadas (status: `pending` → `processing` → `published`/`failed`/`partial`)</th></tr> <tr><th>`post_platforms`</th><th>Relação N:N — status individual por plataforma</th></tr> <tr><th>`media`</th><th>Arquivos de mídia com URLs públicas do Supabase Storage</th></tr> <tr><th>`publish_logs`</th><th>Log de cada tentativa com request/response completos</th></tr> </table> <h3>Fluxo de Publicação</h3> <pre>
 Cron (1 min)
   │
   ▼
@@ -268,55 +201,12 @@ Scheduler: SELECT * FROM posts WHERE status=&#x27;pending&#x27; AND scheduled_at
   ├── Todas OK → &#x27;published&#x27;
   ├── Algumas OK → &#x27;partial&#x27;
   └── Todas falharam → &#x27;failed&#x27;
-</pre>
-<h3>Publishers Implementados</h3>
-<h3>Instagram (Graph API v21.0)</h3>
-<p>1. <code>POST /{ig-user-id}/media</code> — cria container com <code>image_url</code> + <code>caption</code></p>
-<p>2. Polling <code>GET /{container_id}?fields=status_code</code> — aguarda <code>FINISHED</code></p>
-<p>3. <code>POST /{ig-user-id}/media_publish</code> — publica o container</p>
-<p>4. Refresh automático de long-lived token (validade 60 dias)</p>
-<h3>TikTok (Content Posting API v2)</h3>
-<p>1. <code>POST /v2/post/publish/content/init/</code> — inicia publicação com URLs das fotos</p>
-<p>2. Polling <code>GET /v2/post/publish/status/fetch/</code> — aguarda <code>PUBLISH_COMPLETE</code></p>
-<p>3. OAuth2 refresh token automático</p>
-<h3>Deploy: Vercel vs VPS</h3>
-<table>
-<tr><th>Aspecto</th><th>Vercel</th><th>VPS</th></tr>
-<tr><th>Custo</th><th>Grátis (Hobby) / $20 (Pro)</th><th>$5-12/mês</th></tr>
-<tr><th>Timeout</th><th>10s (Hobby) / 60s (Pro)</th><th>Sem limite</th></tr>
-<tr><th>Cron</th><th>1x/dia (Hobby) / 1x/min (Pro)</th><th>1x/min (crontab)</th></tr>
-<tr><th>Vídeos grandes</th><th>Limitado pelo timeout</th><th>Sem problema</th></tr>
-<tr><th>Setup</th><th>`vercel deploy`</th><th>PM2 + systemd</th></tr>
-</table>
-<p>---</p>
-<h2>Sistema 2: Chatwoot</h2>
-<p>Inbox unificado para DMs e comentários. <strong>Completamente separado</strong> do Publisher.</p>
-<h3>Instalação Rápida</h3>
-<pre>
+</pre> <h3>Publishers Implementados</h3> <h3>Instagram (Graph API v21.0)</h3> <p>1. <code>POST /{ig-user-id}/media</code> — cria container com <code>image_url</code> + <code>caption</code></p> <p>2. Polling <code>GET /{container_id}?fields=status_code</code> — aguarda <code>FINISHED</code></p> <p>3. <code>POST /{ig-user-id}/media_publish</code> — publica o container</p> <p>4. Refresh automático de long-lived token (validade 60 dias)</p> <h3>TikTok (Content Posting API v2)</h3> <p>1. <code>POST /v2/post/publish/content/init/</code> — inicia publicação com URLs das fotos</p> <p>2. Polling <code>GET /v2/post/publish/status/fetch/</code> — aguarda <code>PUBLISH_COMPLETE</code></p> <p>3. OAuth2 refresh token automático</p> <h3>Deploy: Vercel vs VPS</h3> <table> <tr><th>Aspecto</th><th>Vercel</th><th>VPS</th></tr> <tr><th>Custo</th><th>Grátis (Hobby) / $20 (Pro)</th><th>$5-12/mês</th></tr> <tr><th>Timeout</th><th>10s (Hobby) / 60s (Pro)</th><th>Sem limite</th></tr> <tr><th>Cron</th><th>1x/dia (Hobby) / 1x/min (Pro)</th><th>1x/min (crontab)</th></tr> <tr><th>Vídeos grandes</th><th>Limitado pelo timeout</th><th>Sem problema</th></tr> <tr><th>Setup</th><th>`vercel deploy`</th><th>PM2 + systemd</th></tr> </table> <p>---</p> <h2>Sistema 2: Chatwoot</h2> <p>Inbox unificado para DMs e comentários. <strong>Completamente separado</strong> do Publisher.</p> <h3>Instalação Rápida</h3> <pre>
 cd chatwoot
 cp .env.example .env
 # Editar .env com suas configurações
 ./setup.sh
-</pre>
-<p>Acesse: <code>http://localhost:3000</code> (ou seu domínio com HTTPS)</p>
-<h3>Funcionalidades</h3>
-<table>
-<tr><th>Plataforma</th><th>DMs</th><th>Comentários</th></tr>
-<tr><th>Instagram</th><th>Receber + Responder (janela 24h)</th><th>Menções e respostas</th></tr>
-<tr><th>TikTok</th><th>Receber + Responder (janela 48h)</th><th>Indisponível via API</th></tr>
-<tr><th>WhatsApp</th><th>Sim</th><th>N/A</th></tr>
-<tr><th>Telegram</th><th>Sim</th><th>N/A</th></tr>
-<tr><th>Email</th><th>Sim</th><th>N/A</th></tr>
-</table>
-<h3>Requisitos</h3>
-<ul>
-<li>VPS com mínimo <strong>2 GB RAM</strong>, <strong>2 vCPUs</strong>, <strong>20 GB SSD</strong></li>
-<li>Domínio com <strong>HTTPS</strong> (obrigatório para webhooks das redes sociais)</li>
-<li>App aprovado pela <strong>Meta</strong> (Instagram) e <strong>TikTok</strong> (DMs)</li>
-</ul>
-<h3>HTTPS (obrigatório)</h3>
-<h3>Com Caddy (recomendado — HTTPS automático)</h3>
-<pre>
+</pre> <p>Acesse: <code>http://localhost:3000</code> (ou seu domínio com HTTPS)</p> <h3>Funcionalidades</h3> <table> <tr><th>Plataforma</th><th>DMs</th><th>Comentários</th></tr> <tr><th>Instagram</th><th>Receber + Responder (janela 24h)</th><th>Menções e respostas</th></tr> <tr><th>TikTok</th><th>Receber + Responder (janela 48h)</th><th>Indisponível via API</th></tr> <tr><th>WhatsApp</th><th>Sim</th><th>N/A</th></tr> <tr><th>Telegram</th><th>Sim</th><th>N/A</th></tr> <tr><th>Email</th><th>Sim</th><th>N/A</th></tr> </table> <h3>Requisitos</h3> <ul> <li>VPS com mínimo <strong>2 GB RAM</strong>, <strong>2 vCPUs</strong>, <strong>20 GB SSD</strong></li> <li>Domínio com <strong>HTTPS</strong> (obrigatório para webhooks das redes sociais)</li> <li>App aprovado pela <strong>Meta</strong> (Instagram) e <strong>TikTok</strong> (DMs)</li> </ul> <h3>HTTPS (obrigatório)</h3> <h3>Com Caddy (recomendado — HTTPS automático)</h3> <pre>
 # Instalar Caddy
 sudo apt install -y caddy
 
@@ -324,65 +214,57 @@ sudo apt install -y caddy
 sudo cp Caddyfile.example /etc/caddy/Caddyfile
 # Editar com seu domínio
 sudo systemctl restart caddy
-</pre>
-<h3>Com Nginx + Let&#x27;s Encrypt</h3>
-<pre>
+</pre> <h3>Com Nginx + Let&#x27;s Encrypt</h3> <pre>
 sudo apt install -y nginx certbot python3-certbot-nginx
 sudo cp nginx.example.conf /etc/nginx/sites-available/chatwoot
 sudo ln -s /etc/nginx/sites-available/chatwoot /etc/nginx/sites-enabled/
 sudo certbot --nginx -d chat.seudominio.com
-</pre>
-<h3>Backup</h3>
-<pre>
+</pre> <h3>Backup</h3> <pre>
 # Backup manual
 ./backup.sh
 
 # Backup automático diário (crontab)
 crontab -e
 # Adicionar: 0 3 * * * /caminho/para/chatwoot/backup.sh
-</pre>
-<p>> Documentação completa: <a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/"><code>https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/</code></a></p>
-<p>---</p>
-<h2>Documentação</h2>
-<table>
-<tr><th>Documento</th><th>Descrição</th></tr>
-<tr><th>[`doc/plano-sistema-publicacao.md`](doc/plano-sistema-publicacao.md)</th><th>Plano do Publisher: banco, publishers, deploy</th></tr>
-<tr><th>[`doc/plano-chatwoot.md`](doc/plano-chatwoot.md)</th><th>Plano do Chatwoot: Docker, configuração, fases</th></tr>
-<tr><th>[`doc/relatorio-comparacao-projetos.md`](doc/relatorio-comparacao-projetos.md)</th><th>Comparação v1 (Postiz) vs v2 (APIs diretas)</th></tr>
-<tr><th>[`doc/relatorio-alternativas-postiz.md`](doc/relatorio-alternativas-postiz.md)</th><th>Pesquisa de alternativas open source</th></tr>
-<tr><th>[`doc/relatorio-comentarios-dms.md`](doc/relatorio-comentarios-dms.md)</th><th>Pesquisa APIs de comentários e DMs</th></tr>
-<tr><th>[`doc/relatorio-redes-sociais-apis.md`](doc/relatorio-redes-sociais-apis.md)</th><th>Pesquisa original das APIs</th></tr>
-<tr><th>[`https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/`](https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/)</th><th>Guia completo do Chatwoot</th></tr>
-</table>
-<p>---</p>
-<h2>Pré-requisitos</h2>
-<table>
-<tr><th>Ferramenta</th><th>Versão</th><th>Uso</th></tr>
-<tr><th>Node.js</th><th>18+</th><th>Publisher</th></tr>
-<tr><th>npm</th><th>9+</th><th>Publisher</th></tr>
-<tr><th>Docker</th><th>24+</th><th>Chatwoot</th></tr>
-<tr><th>Docker Compose</th><th>v2+</th><th>Chatwoot</th></tr>
-<tr><th>Conta Supabase</th><th>—</th><th>Banco + Storage do Publisher</th></tr>
-</table>
-<h3>Contas de Desenvolvedor</h3>
-<table>
-<tr><th>Plataforma</th><th>Portal</th><th>Necessário para</th></tr>
-<tr><th>Meta (Instagram + Facebook)</th><th>[developers.facebook.com](https://developers.facebook.com)</th><th>Publicação + DMs</th></tr>
-<tr><th>TikTok</th><th>[developers.tiktok.com](https://developers.tiktok.com)</th><th>Publicação + DMs</th></tr>
-<tr><th>Google (YouTube)</th><th>[console.cloud.google.com](https://console.cloud.google.com)</th><th>Publicação de vídeos (futuro)</th></tr>
-<tr><th>X (Twitter)</th><th>[developer.x.com](https://developer.x.com)</th><th>Publicação (futuro)</th></tr>
-</table>
-<p>---</p>
-<h2>Limitações</h2>
-<table>
-<tr><th>Rede</th><th>Limitação</th></tr>
-<tr><th>**Instagram**</th><th>Apenas JPEG; conta Business/Creator obrigatória; 25 posts/dia; 200 chamadas/hora</th></tr>
-<tr><th>**TikTok**</th><th>Sem aprovação: posts privados; 6 req/min; 15 posts/dia; HTTPS obrigatório</th></tr>
-<tr><th>**Facebook**</th><th>Apenas Pages (não perfis pessoais)</th></tr>
-<tr><th>**YouTube**</th><th>~6 uploads/dia; auditoria Google para posts públicos</th></tr>
-<tr><th>**X (Twitter)**</th><th>Plano Free: 500 posts/mês</th></tr>
-</table>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-redessociais2026">arckhe-redessociais2026</a></div>
-</body>
-</html>
+</pre> <p>> Documentação completa: <a href="https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/"><code>https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/</code></a></p> <p>---</p> <h2>Documentação</h2> <table> <tr><th>Documento</th><th>Descrição</th></tr> <tr><th>[`doc/plano-sistema-publicacao.md`](doc/plano-sistema-publicacao.md)</th><th>Plano do Publisher: banco, publishers, deploy</th></tr> <tr><th>[`doc/plano-chatwoot.md`](doc/plano-chatwoot.md)</th><th>Plano do Chatwoot: Docker, configuração, fases</th></tr> <tr><th>[`doc/relatorio-comparacao-projetos.md`](doc/relatorio-comparacao-projetos.md)</th><th>Comparação v1 (Postiz) vs v2 (APIs diretas)</th></tr> <tr><th>[`doc/relatorio-alternativas-postiz.md`](doc/relatorio-alternativas-postiz.md)</th><th>Pesquisa de alternativas open source</th></tr> <tr><th>[`doc/relatorio-comentarios-dms.md`](doc/relatorio-comentarios-dms.md)</th><th>Pesquisa APIs de comentários e DMs</th></tr> <tr><th>[`doc/relatorio-redes-sociais-apis.md`](doc/relatorio-redes-sociais-apis.md)</th><th>Pesquisa original das APIs</th></tr> <tr><th>[`https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/`](https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/)</th><th>Guia completo do Chatwoot</th></tr> </table> <p>---</p> <h2>Pré-requisitos</h2> <table> <tr><th>Ferramenta</th><th>Versão</th><th>Uso</th></tr> <tr><th>Node.js</th><th>18+</th><th>Publisher</th></tr> <tr><th>npm</th><th>9+</th><th>Publisher</th></tr> <tr><th>Docker</th><th>24+</th><th>Chatwoot</th></tr> <tr><th>Docker Compose</th><th>v2+</th><th>Chatwoot</th></tr> <tr><th>Conta Supabase</th><th>—</th><th>Banco + Storage do Publisher</th></tr> </table> <h3>Contas de Desenvolvedor</h3> <table> <tr><th>Plataforma</th><th>Portal</th><th>Necessário para</th></tr> <tr><th>Meta (Instagram + Facebook)</th><th>[developers.facebook.com](https://developers.facebook.com)</th><th>Publicação + DMs</th></tr> <tr><th>TikTok</th><th>[developers.tiktok.com](https://developers.tiktok.com)</th><th>Publicação + DMs</th></tr> <tr><th>Google (YouTube)</th><th>[console.cloud.google.com](https://console.cloud.google.com)</th><th>Publicação de vídeos (futuro)</th></tr> <tr><th>X (Twitter)</th><th>[developer.x.com](https://developer.x.com)</th><th>Publicação (futuro)</th></tr> </table> <p>---</p> <h2>Limitações</h2> <table> <tr><th>Rede</th><th>Limitação</th></tr> <tr><th>**Instagram**</th><th>Apenas JPEG; conta Business/Creator obrigatória; 25 posts/dia; 200 chamadas/hora</th></tr> <tr><th>**TikTok**</th><th>Sem aprovação: posts privados; 6 req/min; 15 posts/dia; HTTPS obrigatório</th></tr> <tr><th>**Facebook**</th><th>Apenas Pages (não perfis pessoais)</th></tr> <tr><th>**YouTube**</th><th>~6 uploads/dia; auditoria Google para posts públicos</th></tr> <tr><th>**X (Twitter)**</th><th>Plano Free: 500 posts/mês</th></tr> </table> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-redessociais2026">arckhe-redessociais2026</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
