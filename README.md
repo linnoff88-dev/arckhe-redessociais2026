@@ -1,4 +1,4 @@
-[![arckhe-redessociais2026 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-redessociais2026/)
+[![arckhe-redessociais2026 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-redessociais2026/guia/)
 
 # Redes Sociais 2026
 
